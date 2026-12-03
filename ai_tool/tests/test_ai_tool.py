@@ -20,6 +20,10 @@ class TestAiTool(TransactionCase):
     def test_get_date_tool(self):
         with freeze_time("2024-01-01"):
             tool = self.env.ref("ai_tool.current_date")
+            schema = tool._get_tool_definition()["outputSchema"]
+            self.assertEqual(
+                schema["properties"]["date"], {"type": "string", "format": "date"}
+            )
             result = tool._execute_tool(record=tool)
             self.assertEqual(result["date"], "2024-01-01")
 
